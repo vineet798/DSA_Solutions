@@ -1,0 +1,18 @@
+class Solution:
+    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:
+
+        d = [0]*len(points)
+        for i in range(len(points)):
+            d[i] = ((points[i][0]**2) + (points[i][1]**2), i)
+        
+        heapq.heapify(d)
+
+        res = []
+        for i in range(k):
+            t = heapq.heappop(d)
+            res.append(points[t[1]])
+        
+        return res
+
+
+        
